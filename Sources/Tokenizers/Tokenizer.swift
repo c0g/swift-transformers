@@ -313,7 +313,10 @@ public class PreTrainedTokenizer: Tokenizer {
         }
 
         // then concatenate into regular expression
-        let addedTokensRegexString = unwrappedAddedTokens.map {
+        let addedTokensRegexString = unwrappedAddedTokens.compactMap {
+            if $0.content.contains("unused") {
+                return nil
+            }
             let token = NSRegularExpression.escapedPattern(for: $0.content)
             let prefix = $0.prefix ? #"\s*"# : ""
             let suffix = $0.suffix ? #"\s*"# : ""
